@@ -168,7 +168,10 @@ struct TutorialOverlay: View {
         if let i = guide.index, TutorialStep.all.indices.contains(i) {
             let step = TutorialStep.all[i]
             if step.surface == surface || surface == .face1 {
+                // erased in two parts (overlay and card): written out in full the type nests deep enough to run
+                // out of stack in the App Store build, as the SAMPLER window did in b120
                 content(step, index: i, spots: step.surface == surface ? spots(step) : [])
+                    .erased()
                     .transition(.opacity)
             }
         }
@@ -202,7 +205,7 @@ struct TutorialOverlay: View {
                     .offset(x: holes[k].minX, y: holes[k].minY)
                     .allowsHitTesting(false)
             }
-            card(step, index: index)
+            card(step, index: index).erased()
                 .frame(width: Self.cardW * s)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, p.x * s)
