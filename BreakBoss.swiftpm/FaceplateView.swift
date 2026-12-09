@@ -154,8 +154,9 @@ struct FaceplateView: View {
             ZStack(alignment: .topLeading) { pads(L, s: s) }.erased()
             // the slider and power button on top of every other part, so nothing can sit over them
             ZStack(alignment: .topLeading) { faceKeys(L, sfx: sfx, s: s) }.erased()
-            // the tutorial's lit part and card, over the face's own art (Tyrone, Oct 20)
-            TutorialOverlay(surface: .face1, art: CGSize(width: L.width, height: L.height), scale: s, finish: sfx) { $0.face1(L) }
+            // the tutorial's lit part and card, over the face's own art (Tyrone, Oct 20); erased like the parts
+            // above: it first draws on a fresh install, where App Review saw b136 crash on launch (Dec 6)
+            TutorialOverlay(surface: .face1, art: CGSize(width: L.width, height: L.height), scale: s, finish: sfx) { $0.face1(L) }.erased()
         }
         // the value of the knob being turned, lit over it (Tyrone, Oct 29); nothing shows at rest,
         // so the plate looks exactly like its picture
